@@ -6,7 +6,7 @@ export default function BlogCard({ blog }) {
     <div className="container">
       <div className="square">
         <div className="blog-card-image-container">
-          <img src={blog.image} alt={blog.title} className="blog-card-image" />
+          <img loading="lazy" decoding="async" src={blog.image} alt={blog.title} className="blog-card-image" />
         </div>
         <div className="blog-card-content">
           <h3 className="blog-card-title">{blog.title}</h3>

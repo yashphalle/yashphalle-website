@@ -28,6 +28,8 @@ function ProjectCard({ project, theme }) {
         <div className="project-card-content">
           <div className="project-image-container">
             <img
+              loading="lazy"
+              decoding="async"
               src={project.thumbnail}
               alt={project.title}
               className="project-thumbnail"

@@ -27,6 +27,8 @@ class Gallery extends Component {
             <div className="gallery-grid">
               <div className="gallery-item">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={img("events/iisc-win.jpg")}
                   alt="IISc Research Experience"
                   className="gallery-image"
@@ -38,6 +40,8 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={img("eyantra.jpeg")}
                   alt="Competition Achievement"
                   className="gallery-image"
@@ -49,6 +53,8 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={img("events/iot_win.jpeg")}
                   alt="IoT / Competition"
                   className="gallery-image"
@@ -60,6 +66,8 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={img("events/summit2.jpeg")}
                   alt="Summit"
                   className="gallery-image"
@@ -71,6 +79,8 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
+                  loading="lazy"
+                  decoding="async"
                   src={img("events/YC 2.jpg")}
                   alt="YC"
                   className="gallery-image"
