@@ -1,0 +1,89 @@
+/* Dark mode: cards and surfaces that are white in the light theme */
+body.theme-dark .skills-pill,
+body.theme-dark .square,
+body.theme-dark .project-card,
+body.theme-dark .project-detail-card,
+body.theme-dark .project-detail-main,
+body.theme-dark .gallery-item,
+body.theme-dark .timeline-accordion-card,
+body.theme-dark .timeline-accordion-dot,
+body.theme-dark .timeline-accordion-logo,
+body.theme-dark .cert-card,
+body.theme-dark .card-img-initials,
+body.theme-dark .card-img {
+  background-color: #111a2e !important;
+  border-color: #1f2d4a !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45) !important;
+}
+
+body.theme-dark .project-card *,
+body.theme-dark .project-detail-card *,
+body.theme-dark .gallery-item *,
+body.theme-dark .square *,
+body.theme-dark .timeline-accordion-card h3,
+body.theme-dark .cert-body-title {
+  color: #e6edf7;
+}
+
+body.theme-dark .timeline-accordion-card p,
+body.theme-dark .project-card p,
+body.theme-dark .gallery-item p,
+body.theme-dark .square p {
+  color: #9aa7bd !important;
+}
+
+body.theme-dark .skills-pill {
+  color: #e6edf7 !important;
+}
+
+/* Keep logos readable on dark cards */
+body.theme-dark .timeline-accordion-logo,
+body.theme-dark .card-img {
+  background-color: #ffffff !important;
+}
+
+/* Header toggle */
+.theme-toggle {
+  border: 1px solid currentColor;
+  background: transparent;
+  border-radius: 999px;
+  width: 38px;
+  height: 38px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  margin-left: 12px;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid #4ea8de;
+  outline-offset: 2px;
+}
+
+/* Readable text on the dark background */
+body.theme-dark .skills-category-label {
+  color: #7fb8e8 !important;
+}
+body.theme-dark .tesla-bold,
+body.theme-dark .neu-bold,
+body.theme-dark .dal-bold,
+body.theme-dark .iisc-bold {
+  color: #c9d4e5;
+}
+body.theme-dark .machine-vision-text {
+  background: linear-gradient(135deg, #6cb4ee 0%, #9ecbff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+body.theme-dark .project-card .card-title {
+  color: #e6edf7;
+}
+body.theme-dark .project-card .card-text {
+  color: #b6c2d6;
+}
+body.theme-dark .project-title {
+  color: #e6edf7 !important;
+}

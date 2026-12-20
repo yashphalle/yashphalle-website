@@ -160,3 +160,17 @@
     font-size: 1.2em;
   }
 }
+
+.header .theme-toggle-item {
+  display: flex;
+  align-items: center;
+  padding: 10px 20px;
+}
+
+@media (min-width: 48em) {
+  .header .theme-toggle-item {
+    padding: 0 0 0 8px;
+    height: 100%;
+    min-height: 60px;
+  }
+}
