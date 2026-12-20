@@ -13,6 +13,13 @@ const IconWrapper = styled.span`
   }
 `;
 
+// Font Awesome 5 has no X logo, so draw it here.
+const XLogo = () => (
+  <svg className="x-logo" viewBox="0 0 24 24" focusable="false">
+    <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+  </svg>
+);
+
 export default function socialMedia(props) {
   return (
     <div className="social-media-div">
@@ -28,14 +35,20 @@ export default function socialMedia(props) {
             rel="noopener noreferrer"
           >
             <IconWrapper {...media} {...props}>
-              <i
-                className={
-                  media.link.startsWith("mailto:")
-                    ? "fas fa-envelope"
-                    : `fab ${media.fontAwesomeIcon}`
-                }
-                aria-hidden="true"
-              ></i>
+              {media.fontAwesomeIcon === "fa-x-twitter" ? (
+                <i aria-hidden="true">
+                  <XLogo />
+                </i>
+              ) : (
+                <i
+                  className={
+                    media.link.startsWith("mailto:")
+                      ? "fas fa-envelope"
+                      : `fab ${media.fontAwesomeIcon}`
+                  }
+                  aria-hidden="true"
+                ></i>
+              )}
             </IconWrapper>
             {/* <span></span> */}
           </a>

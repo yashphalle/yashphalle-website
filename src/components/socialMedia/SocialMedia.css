@@ -9,6 +9,13 @@
   margin-bottom: 10px;
 }
 
+.icon-button .x-logo {
+  width: 1.1rem;
+  height: 1.1rem;
+  fill: currentColor;
+  vertical-align: -0.15em;
+}
+
 .icon-button i {
   border-radius: 2.6rem;
   cursor: pointer;

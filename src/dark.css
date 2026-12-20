@@ -87,3 +87,7 @@ body.theme-dark .project-card .card-text {
 body.theme-dark .project-title {
   color: #e6edf7 !important;
 }
+/* Keep the black X circle visible on the dark background */
+body.theme-dark .icon-button i:has(.x-logo) {
+  box-shadow: 0 0 0 1px #4a5568;
+}
