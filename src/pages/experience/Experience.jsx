@@ -45,7 +45,9 @@ class Experience extends Component {
                 </div>
               </div>
             </Fade>
-          ) : null}
+          ) : (
+            <h1 className="visually-hidden">Experience</h1>
+          )}
         </div>
         <ExperienceAccordion sections={experience["sections"]} theme={theme} />
         <Footer theme={this.props.theme} onToggle={this.props.onToggle} />

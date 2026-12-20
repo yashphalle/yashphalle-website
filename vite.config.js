@@ -82,7 +82,13 @@ function pageCopies() {
         fs.mkdirSync(path.dirname(file), { recursive: true });
         fs.writeFileSync(file, withMeta(html, metaFor(`/${page}`, projects)));
       }
-      fs.writeFileSync(path.join(out, "404.html"), html);
+      fs.writeFileSync(
+        path.join(out, "404.html"),
+        html.replace(
+          "</head>",
+          '  <meta name="robots" content="noindex" />\n  </head>'
+        )
+      );
 
       const today = new Date().toISOString().slice(0, 10);
       const urls = [
