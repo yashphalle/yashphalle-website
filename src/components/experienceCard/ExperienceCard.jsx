@@ -1,6 +1,7 @@
 import React, { Component } from 'react';
 import './ExperienceCard.css';
 import { Fade } from "react-reveal";
+import { img } from "../../assetImages";
 
 class ExperienceCard extends Component {
   render() {
@@ -14,7 +15,7 @@ class ExperienceCard extends Component {
           <div className="experience-card-logo-div">
             <img
               className="experience-card-logo"
-              src={require(`../../assests/images/${experience["logo_path"]}`)}
+              src={img(experience["logo_path"])}
               alt=""
             />
           </div>

@@ -9,6 +9,7 @@ import AddressImg from "./AddressImg";
 import { Fade } from "react-reveal";
 import "./ContactComponent.css";
 import { greeting, contactPageData } from "../../portfolio.js";
+import { img } from "../../assetImages";
 
 const ContactData = contactPageData.contactSection;
 const blogSection = contactPageData.blogSection;
@@ -26,7 +27,7 @@ class Contact extends Component {
             <div className="contact-heading-div">
               <div className="contact-heading-img-div">
                 <img
-                  src={require(`../../assests/images/${ContactData["profile_image_path"]}`)}
+                  src={img(ContactData["profile_image_path"])}
                   alt=""
                 />
               </div>
@@ -78,7 +79,7 @@ class Contact extends Component {
               </div>
               <div className="blog-heading-img-div">
                 {/* <img
-											src={require(`../../assests/images/${blogSection["avatar_image_path"]}`)}
+											src={img(blogSection["avatar_image_path"])}
 											alt=""
 										/> */}
                 <BlogsImg theme={theme} />
@@ -89,7 +90,7 @@ class Contact extends Component {
             <div className="address-heading-div">
               <div className="contact-heading-img-div">
                 {/* <img
-											src={require(`../../assests/images/${addressSection["avatar_image_path"]}`)}
+											src={img(addressSection["avatar_image_path"])}
 											alt=""
 										/> */}
                 <AddressImg theme={theme} />

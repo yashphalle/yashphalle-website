@@ -9,6 +9,7 @@ import EducationImg from "./EducationImg";
 import { certifications } from "../../portfolio";
 import "./EducationComponent.css";
 import { Fade } from "react-reveal";
+import { img } from "../../assetImages";
 
 class Education extends Component {
   render() {
@@ -21,7 +22,7 @@ class Education extends Component {
             <div className="heading-div">
               <div className="heading-img-div">
                 {/* <img
-									src={require("../../assests/images/education.svg")}
+									src={img("education.svg")}
 									alt=""
 								/> */}
                 <EducationImg theme={theme} />

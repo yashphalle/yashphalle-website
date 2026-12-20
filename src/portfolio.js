@@ -1,3 +1,4 @@
+import { img } from "./assetImages";
 const settings = {
   isSplash: false, // Change this to false if you don't want Splash screen.
 };
@@ -25,7 +26,7 @@ const greeting = {
     {
       role: "ML Engineer",
       org: "Tesla",
-      logo: require("./assests/images/tesla.png"),
+      logo: img("tesla.png"),
       roleClass: "machine-vision-text",
       orgClass: "tesla-bold",
     },
@@ -177,7 +178,7 @@ const projects = {
         "ResNet",
         "PyTorch",
       ],
-      thumbnail: require("./assests/images/proj4.png"),
+      thumbnail: img("proj4.png"),
       paperLink:
         "https://drive.google.com/file/d/1zpz0g8muasxeBc9QYFx4YiE5BqM6SjAH/view",
     },
@@ -199,7 +200,7 @@ const projects = {
         "Planning",
         "Control",
       ],
-      thumbnail: require("./assests/images/Autonomous-car.png"),
+      thumbnail: img("Autonomous-car.png"),
       githubLink: "https://github.com/yashphalle/AutonomousCar",
     },
     {
@@ -216,7 +217,7 @@ const projects = {
         "Autonomous Vehicles",
         "Human-Computer Interaction",
       ],
-      thumbnail: require("./assests/images/xav.jpg"),
+      thumbnail: img("xav.jpg"),
       githubLink: "https://github.com/yashphalle/xav",
     },
     {
@@ -236,7 +237,7 @@ const projects = {
         "PyTorch",
         "Autonomous Driving",
       ],
-      thumbnail: require("./assests/images/donkeycar.png"),
+      thumbnail: img("donkeycar.png"),
       githubLink: "https://github.com/yashphalle/donkey-car-RL",
     },
     {
@@ -250,7 +251,7 @@ const projects = {
         "Containerized the entire ROS system using Docker, enabling simplified deployment process across different environments.",
       ],
       tags: ["ROS", "C++", "Path Planning", "SLAM", "Docker"],
-      thumbnail: require("./assests/images/proj2.png"),
+      thumbnail: img("proj2.png"),
       githubLink:
         "https://github.com/yashphalle/MapNGo-Simultaneous-Localization-Mapping-and-Optimized-Path-Planning",
     },
@@ -265,7 +266,7 @@ const projects = {
         "Optimized LLM inference for low-latency onboard computation, enabling real-time processing of user commands on resource-constrained robotic platform.",
       ],
       tags: ["ROS", "Python", "LLM", "NLP", "Robotics"],
-      thumbnail: require("./assests/images/lingo.png"),
+      thumbnail: img("lingo.png"),
       githubLink: "https://github.com/yashphalle/LingoROS",
     },
     {
@@ -279,7 +280,7 @@ const projects = {
         "Evaluated estimated trajectories against accurate GPS/IMU ground truth using Absolute Trajectory Error (ATE) and Relative Pose Error (RPE) metrics.",
       ],
       tags: ["Visual Odometry", "LiDAR", "Autonomous Driving", "SLAM"],
-      thumbnail: require("./assests/images/Borease.png"),
+      thumbnail: img("Borease.png"),
       githubLink:
         "https://github.com/yashphalle/AV-Odometry-Degradation-Comparison-in-Adverse-Weather-Boreas",
     },
@@ -294,7 +295,7 @@ const projects = {
         "Conducted systematic hyperparameter optimization using Optuna across 40+ trials, experimenting with varying neural network architectures (1-3 hidden layers) to identify optimal configurations for both algorithms.",
       ],
       tags: ["Reinforcement Learning", "MuJoCo", "Python", "Optuna"],
-      thumbnail: require("./assests/images/cheetah-rl.png"),
+      thumbnail: img("cheetah-rl.png"),
       githubLink: "https://github.com/yashphalle/Half-Cheetah-RL-Project",
     },
     {
@@ -308,7 +309,7 @@ const projects = {
         "Tech Stack: Python, ROS, PyTorch, OpenCV, QGIS",
       ],
       tags: ["ROS", "Python", "Computer Vision", "PyTorch", "OpenCV"],
-      thumbnail: require("./assests/images/proj3.jpg"),
+      thumbnail: img("proj3.jpg"),
       githubLink:
         "https://github.com/yashphalle/2D-Lidar-based-SLAM-and-Autonomous-Path-Planning-for-TurtleBot",
     },
@@ -323,7 +324,7 @@ const projects = {
         "Achieved a tradeoff with 87% segmentation accuracy and 50% reduction in model size.",
       ],
       tags: ["Deep Learning", "Computer Vision", "UAV", "Edge Computing"],
-      thumbnail: require("./assests/images/proj4.png"),
+      thumbnail: img("proj4.png"),
       githubLink: "https://github.com/yashphalle",
     },
   ],
@@ -373,7 +374,7 @@ const experience = {
           title: "Machine Learning Engineer",
           company: "Tesla",
           company_url: "https://www.tesla.com/",
-          logo_path: require("./assests/images/tesla.png"),
+          logo_path: img("tesla.png"),
           duration: "Aug 2026 - Present",
           location: "Fremont, California, United States",
           description: [],
@@ -383,7 +384,7 @@ const experience = {
           title: "Research Assistant",
           company: "Dependable Autonomy Laboratory, Northeastern University",
           company_url: "https://www.northeastern.edu/",
-          logo_path: require("./assests/images/neu-logo.png"),
+          logo_path: img("neu-logo.png"),
           duration: "Oct 2024 - Jun 2025",
           location: "Boston, MA",
           description: [
@@ -398,7 +399,7 @@ const experience = {
           company:
             "Khoury College of Computer Sciences, Northeastern University",
           company_url: "https://www.khoury.northeastern.edu/",
-          logo_path: require("./assests/images/neu-logo.png"),
+          logo_path: img("neu-logo.png"),
           duration: "Jan 2026 - Apr 2026",
           location: "Boston, MA",
           description: [
@@ -413,7 +414,7 @@ const experience = {
           company:
             "AIMES Lab, College of Arts, Media and Design (CAMD) at Northeastern University",
           company_url: "https://aimeslab.org/",
-          logo_path: require("./assests/images/camd.png"),
+          logo_path: img("camd.png"),
           duration: "Dec 2024 - Jun 2026",
           location: "Boston, MA",
           description: [
@@ -435,7 +436,7 @@ const experience = {
           title: "Machine Vision Software Development Intern",
           company: "Tesla",
           company_url: "https://www.tesla.com/",
-          logo_path: require("./assests/images/tesla.png"),
+          logo_path: img("tesla.png"),
           duration: "Sep 2025 - Jan 2026",
           location: "Austin, Texas, United States",
           description: [
@@ -451,7 +452,7 @@ const experience = {
           title: "Robotics Intern",
           company: "Warp",
           company_url: "https://www.wearewarp.com/",
-          logo_path: require("./assests/images/warp.jpg"),
+          logo_path: img("warp.jpg"),
           duration: "Jun 2025 - Sep 2025",
           location: "Los Angeles, California, United States",
           color: "#6366F1",
@@ -467,7 +468,7 @@ const experience = {
           company:
             "Computational Intelligence Lab, Indian Institute of Science (IISc)",
           company_url: "https://www.iisc.ac.in/",
-          logo_path: require("./assests/images/iisc.png"),
+          logo_path: img("iisc.png"),
           duration: "Jun 2023 - Dec 2023",
           location: "Bangalore, India",
           description: [
@@ -482,7 +483,7 @@ const experience = {
           title: "Artificial Intelligence Intern",
           company: "UMA - Universidad María Auxiliadora",
           company_url: "https://www.uma.edu.pe/",
-          logo_path: require("./assests/images/uma.jpeg"),
+          logo_path: img("uma.jpeg"),
           duration: "Mar 2024 - May 2024",
           location: "Lima, Peru",
           description: [
@@ -505,7 +506,7 @@ const experience = {
           company: "VIIT Robotics",
           company_url:
             "https://www.linkedin.com/company/viitrobotics/posts/?feedView=all",
-          logo_path: require("./assests/images/vrc.jpeg"),
+          logo_path: img("vrc.jpeg"),
           duration: "Jun 2021 - Nov 2023",
           location: "Pune, Maharashtra, India",
           description: [
@@ -519,7 +520,7 @@ const experience = {
           company: "IoT Forum VIIT",
           company_url:
             "https://www.linkedin.com/company/iotforumviit/posts/?feedView=all",
-          logo_path: require("./assests/images/iot.jpeg"),
+          logo_path: img("iot.jpeg"),
           duration: "May 2022 - Nov 2023",
           location: "Pune, Maharashtra, India",
           description: [
@@ -569,7 +570,7 @@ const blogSection = {
     {
       url:
         "https://news.northeastern.edu/2025/11/18/autonomous-forklift-warehousing/",
-      image: require("./assests/images/warp.jpg"),
+      image: img("warp.jpg"),
       title: "Featured in Northeastern Global News",
       description:
         "My summer internship work on autonomous forklifts and warehouse robotics got featured in Northeastern Global News.",
@@ -577,7 +578,7 @@ const blogSection = {
     {
       url:
         "https://medium.com/@yashphalle/building-an-autonomous-vehicle-block-by-block-d7128d564094",
-      image: require("./assests/images/donkeycar.png"),
+      image: img("donkeycar.png"),
       title: "Building an Autonomous Vehicle: Block by Block!",
       description:
         "A hands-on journey building a complete autonomous vehicle software stack from the ground up using CARLA - covering perception, motion control, path planning, and full system integration.",
@@ -618,37 +619,37 @@ const events = {
     {
       title: "YC Hackathon - PerceptAI",
       description: "Built PerceptAI - Brand Intelligence Platform",
-      image: require("./assests/images/events/YC.jpg"),
+      image: img("events/YC.jpg"),
       link: "https://yc-hack-woad.vercel.app/",
     },
     {
       title: "Winner - International Datathon by CDS, IISc",
       description: "AI-generated content detection",
-      image: require("./assests/images/events/iisc-win.jpg"),
+      image: img("events/iisc-win.jpg"),
       link: null,
     },
     {
       title: "Top 15 - Yale University Hackathon",
       description: "Memora : Solving dementia among lonely seniors!",
-      image: require("./assests/images/events/yale.jpeg"),
+      image: img("events/yale.jpeg"),
       link: null,
     },
     {
       title: "Best Product Design - Harvard University",
       description: "InsureMe Inclusive Insurance, Smarter Investments",
-      image: require("./assests/images/events/harvard.jpeg"),
+      image: img("events/harvard.jpeg"),
       link: null,
     },
     {
       title: "Top 15 - Eyantra Competition, IIT Bombay",
       description: "Sentinel Drone",
-      image: require("./assests/images/eyantra.jpeg"),
+      image: img("eyantra.jpeg"),
       link: null,
     },
     {
       title: "Robotics Summit & Expo, Boston",
       description: "volunteered in conference",
-      image: require("./assests/images/events/summit.jpg"),
+      image: img("events/summit.jpg"),
       link: null,
     },
   ],

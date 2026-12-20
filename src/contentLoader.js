@@ -13,35 +13,21 @@
 // for example "asset:images/tesla.png" for src/assests/images/tesla.png.
 
 import * as portfolio from "./portfolio";
+import { img } from "./assetImages";
 
 // The publishable key is meant to be public: the table only allows reading.
 const SUPABASE_URL =
-  process.env.REACT_APP_SUPABASE_URL ||
+  import.meta.env.VITE_SUPABASE_URL ||
   "https://ptuwmyfgattradgzpyqs.supabase.co";
 const SUPABASE_KEY =
-  process.env.REACT_APP_SUPABASE_KEY ||
+  import.meta.env.VITE_SUPABASE_KEY ||
   "sb_publishable__EB8bGSRS74U4cJZJ_WBRg_j8MGN4gj";
 const TIMEOUT_MS = 3000;
-
-// Map of "images/<path>" -> bundled URL for every image in src/assests/images.
-const imageContext = require.context(
-  "./assests/images",
-  true,
-  /\.(png|jpe?g|gif|webp|svg)$/i
-);
-const assetUrls = {};
-imageContext.keys().forEach((key) => {
-  const mod = imageContext(key);
-  assetUrls["images/" + key.replace(/^\.\//, "")] =
-    (mod && mod.default) || mod;
-});
 
 function resolveAssets(value) {
   if (typeof value === "string") {
     if (value.startsWith("asset:")) {
-      const url = assetUrls[value.slice("asset:".length)];
-      if (!url) console.warn("[content] unknown image:", value);
-      return url || "";
+      return img(value.slice("asset:images/".length));
     }
     return value;
   }
