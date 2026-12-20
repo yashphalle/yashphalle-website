@@ -75,12 +75,12 @@ function pageCopies() {
         withMeta(html, metaFor("/", projects))
       );
       for (const page of pages) {
-        const dir = path.join(out, page);
-        fs.mkdirSync(dir, { recursive: true });
-        fs.writeFileSync(
-          path.join(dir, "index.html"),
-          withMeta(html, metaFor(`/${page}`, projects))
-        );
+        // Written as page.html, not page/index.html: GitHub Pages serves
+        // /projects from projects.html directly, while a folder would make
+        // it redirect to /projects/ and break relative links.
+        const file = path.join(out, `${page}.html`);
+        fs.mkdirSync(path.dirname(file), { recursive: true });
+        fs.writeFileSync(file, withMeta(html, metaFor(`/${page}`, projects)));
       }
       fs.writeFileSync(path.join(out, "404.html"), html);
 
