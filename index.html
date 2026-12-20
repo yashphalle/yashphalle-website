@@ -74,6 +74,12 @@
       work correctly both with client-side routing and a non-root public URL.
       Learn how to configure a non-root public URL by running `npm run build`.
     -->
+    <script>
+      // Old links used /#/page. Move them to /page before the app starts.
+      if (window.location.hash.indexOf("#/") === 0) {
+        window.history.replaceState(null, "", window.location.hash.slice(1));
+      }
+    </script>
     <title>Yash's Portfolio</title>
   </head>
   <body>
