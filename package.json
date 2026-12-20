@@ -15,7 +15,6 @@
     "baseui": "^9.65.3",
     "bootstrap": "^5.3.8",
     "chart.js": "^2.9.3",
-    "fs": "0.0.1-security",
     "graphql": "^14.5.8",
     "node-fetch": "^2.6.0",
     "prettier-package-json": "^2.1.3",

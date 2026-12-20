@@ -9,7 +9,9 @@ build/
 /coverage
 
 
-.*/
+# editor folders
+.vscode/
+.idea/
 
 # misc
 .DS_Store
