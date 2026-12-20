@@ -33,6 +33,8 @@ class ProjectSection extends Component {
                   style={{ borderColor: theme.highlight }}
                 >
                   <Card.Img
+                    loading="lazy"
+                    decoding="async"
                     variant="top"
                     src={project.thumbnail}
                     alt={project.title}

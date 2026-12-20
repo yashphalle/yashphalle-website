@@ -28,6 +28,8 @@ export default function Achievement() {
             {/* Auto-scroll every 3 seconds */}
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage4}
                 alt="Achievement 4"
                 className="achievement-image"
@@ -41,6 +43,8 @@ export default function Achievement() {
             </Carousel.Item>
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage1}
                 alt="Achievement 1"
                 className="achievement-image"
@@ -51,6 +55,8 @@ export default function Achievement() {
             </Carousel.Item>
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage2}
                 alt="Achievement 2"
                 className="achievement-image"
@@ -61,6 +67,8 @@ export default function Achievement() {
             </Carousel.Item>
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage3}
                 alt="Achievement 3"
                 className="achievement-image"
@@ -71,6 +79,8 @@ export default function Achievement() {
             </Carousel.Item>
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage5}
                 alt="Achievement 5"
                 className="achievement-image"
@@ -81,6 +91,8 @@ export default function Achievement() {
             </Carousel.Item>
             <Carousel.Item>
               <img
+                loading="lazy"
+                decoding="async"
                 src={achievementImage6}
                 alt="YC Hackathon"
                 className="achievement-image"

@@ -6,7 +6,7 @@ const ExperienceSectionWrapper = ({ image, section, theme }) => {
   return (
     <div className="experience-section">
       <div className="experience-left">
-        <img src={image} alt={section.title} className="experience-image" />
+        <img loading="lazy" decoding="async" src={image} alt={section.title} className="experience-image" />
       </div>
       <div className="experience-right">
         <ExperienceSection section={section} theme={theme} />

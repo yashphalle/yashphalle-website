@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Carousel } from "react-bootstrap";
 import TimelineAccordion from "./TimelineAccordion.jsx";
 import "./ExperienceAccordion.css";
@@ -76,22 +76,10 @@ export default function ExperienceAccordion(props) {
           <div key={section.title} className="experience-section">
             <div className="experience-left">
               {carouselImages.length > 0 ? (
-                <Carousel
-                  interval={3000}
-                  fade
-                  pause="hover"
-                  className="experience-carousel"
-                >
-                  {carouselImages.map((img, i) => (
-                    <Carousel.Item key={i}>
-                      <img
-                        src={img}
-                        alt={`${section.title} ${i + 1}`}
-                        className="experience-image"
-                      />
-                    </Carousel.Item>
-                  ))}
-                </Carousel>
+                <SectionCarousel
+                  images={carouselImages}
+                  title={section.title}
+                />
               ) : (
                 <div className="experience-image-placeholder" />
               )}
@@ -102,6 +90,56 @@ export default function ExperienceAccordion(props) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+// Photos wait until the carousel is close to the screen, then all of its
+// slides load so the next slide is ready before it appears.
+function SectionCarousel({ images, title }) {
+  const ref = useRef(null);
+  const [near, setNear] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || near) return undefined;
+    if (!("IntersectionObserver" in window)) {
+      setNear(true);
+      return undefined;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setNear(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px 0px" }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [near]);
+
+  return (
+    <div ref={ref} style={{ width: "100%" }}>
+      <Carousel
+        interval={3000}
+        fade
+        pause="hover"
+        className="experience-carousel"
+      >
+        {images.map((img, i) => (
+          <Carousel.Item key={i}>
+            <img
+              loading={near ? "eager" : "lazy"}
+              decoding="async"
+              src={img}
+              alt={`${title} ${i + 1}`}
+              className="experience-image"
+            />
+          </Carousel.Item>
+        ))}
+      </Carousel>
     </div>
   );
 }

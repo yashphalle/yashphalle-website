@@ -81,6 +81,8 @@ export default function EventsEtherealCarousel(props) {
                 <div className="events-ethereal-card">
                   <div className="events-ethereal-card-img-wrap">
                     <img
+                      loading="lazy"
+                      decoding="async"
                       src={item.image}
                       alt=""
                       className="events-ethereal-card-img"
