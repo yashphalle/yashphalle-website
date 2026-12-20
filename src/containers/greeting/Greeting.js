@@ -4,7 +4,6 @@ import SocialMedia from "../../components/socialMedia/SocialMedia";
 import { greeting } from "../../portfolio";
 import { Fade } from "react-reveal";
 import FeelingProud from "./FeelingProud";
-import teslaLogo from "../../assests/images/tesla.png";
 
 export default function Greeting(props) {
   const theme = props.theme;
@@ -26,36 +25,36 @@ export default function Greeting(props) {
                 </h2>
               )}
               <div className="professional-subtitle">
-                <div className="subtitle-line">
-                  <span className="machine-vision-text">
-                    Machine Vision Intern
-                  </span>
-                  <span className="role-separator"> - </span>
-                  <span className="tesla-bold">Tesla</span>
-                  <img src={teslaLogo} alt="Tesla" className="company-logo" />
-                </div>
-                <div className="subtitle-line">
-                  <span className="ms-ai-text">MS AI</span>
-                  <span className="role-separator"> - </span>
-                  <span className="neu-bold">NEU</span>
-                  <span className="emoji"></span>
-                  <span className="pipe-separator"> | </span>
-                  <span className="ai-robotics">AI+Robotics</span>
-                  <span className="emoji"></span>
-                </div>
-                <div className="subtitle-line">
-                  <span className="research-text">Research Assistant</span>
-                  <span className="role-separator"> - </span>
-                  <span className="dal-bold">
-                    Dependable Autonomy Lab (DAL)
-                  </span>
-                </div>
-                <div className="subtitle-line">
-                  <span className="research-text">Research Intern</span>
-                  <span className="role-separator"> - </span>
-                  <span className="iisc-bold">IISc Bangalore</span>
-                  <span className="emoji"></span>
-                </div>
+                {(greeting.headline || []).map((line, i) => (
+                  <div className="subtitle-line" key={i}>
+                    <span className={line.roleClass || "research-text"}>
+                      {line.role}
+                    </span>
+                    {line.org ? (
+                      <>
+                        <span className="role-separator"> - </span>
+                        <span className={line.orgClass || "dal-bold"}>
+                          {line.org}
+                        </span>
+                      </>
+                    ) : null}
+                    {line.logo ? (
+                      <img
+                        src={line.logo}
+                        alt={line.org || ""}
+                        className="company-logo"
+                      />
+                    ) : null}
+                    {line.extra ? (
+                      <>
+                        <span className="pipe-separator"> | </span>
+                        <span className={line.extraClass || "ai-robotics"}>
+                          {line.extra}
+                        </span>
+                      </>
+                    ) : null}
+                  </div>
+                ))}
               </div>
               <SocialMedia theme={theme} />
             </div>

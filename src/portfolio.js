@@ -20,6 +20,30 @@ const greeting = {
   nickname: "",
   subTitle:
     "🚗 ML Engineer @ Tesla | 🤖 AI + Robotics | 🎓 MS AI @ Northeastern | 🔬 Research: AIMES Lab, DAL & IISc Bangalore",
+  // Lines shown under the name on the home page. Classes set the colors.
+  headline: [
+    {
+      role: "ML Engineer",
+      org: "Tesla",
+      logo: require("./assests/images/tesla.png"),
+      roleClass: "machine-vision-text",
+      orgClass: "tesla-bold",
+    },
+    {
+      role: "MS AI",
+      org: "NEU",
+      extra: "AI+Robotics",
+      roleClass: "ms-ai-text",
+      orgClass: "neu-bold",
+      extraClass: "ai-robotics",
+    },
+    {
+      role: "Research",
+      org: "AIMES Lab, DAL & IISc Bangalore",
+      roleClass: "research-text",
+      orgClass: "dal-bold",
+    },
+  ],
   resumeLink:
     "https://drive.google.com/file/d/1FL_wydnPF2SWCdw2goYAgZ1KKBx8TpcD/view?usp=sharing",
   githubProfile: "https://github.com/yashphalle",
