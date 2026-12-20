@@ -58,8 +58,8 @@ export default function ExperienceAccordion(props) {
 
   // Enforce a stable section order so it doesn't "swap" unexpectedly
   const sectionRank = (section) => {
-    if (section?.internships || section?.title === "Internships") return 1;
-    if (section?.work || section?.title === "Work") return 2;
+    if (section?.internships || section?.title === "Internships") return 2;
+    if (section?.work || section?.title === "Work") return 1;
     if (section?.leadership || section?.title === "Leadership") return 3;
     return 99;
   };
