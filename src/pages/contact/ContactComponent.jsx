@@ -28,7 +28,7 @@ class Contact extends Component {
               <div className="contact-heading-img-div">
                 <img
                   src={img(ContactData["profile_image_path"])}
-                  alt=""
+                  alt="Yash Phalle"
                 />
               </div>
               <div className="contact-heading-text-div">
@@ -59,9 +59,9 @@ class Contact extends Component {
           <Fade bottom duration={1000} distance="40px">
             <div className="blog-heading-div">
               <div className="blog-heading-text-div">
-                <h1 className="blog-heading-text" style={{ color: theme.text }}>
+                <h2 className="blog-heading-text" style={{ color: theme.text }}>
                   {blogSection["title"]}
-                </h1>
+                </h2>
                 <p
                   className="blog-header-detail-text subTitle"
                   style={{ color: theme.secondaryText }}
@@ -96,24 +96,24 @@ class Contact extends Component {
                 <AddressImg theme={theme} />
               </div>
               <div className="address-heading-text-div">
-                <h1
+                <h2
                   className="address-heading-text"
                   style={{ color: theme.text }}
                 >
                   {addressSection["title"]}
-                </h1>
+                </h2>
                 <p
                   className="contact-header-detail-text subTitle"
                   style={{ color: theme.secondaryText }}
                 >
                   {addressSection["subtitle"]}
                 </p>
-                <h1
+                <h2
                   className="address-heading-text"
                   style={{ color: theme.text }}
                 >
                   {phoneSection["title"]}
-                </h1>
+                </h2>
                 <p
                   className="contact-header-detail-text subTitle"
                   style={{ color: theme.secondaryText }}

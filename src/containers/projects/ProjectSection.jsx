@@ -14,9 +14,9 @@ class ProjectSection extends Component {
         className="project-section project-section-demo1"
         style={{ backgroundColor: theme.body }}
       >
-        <h1 className="projects-heading" style={{ color: theme.text }}>
+        <h2 className="projects-heading" style={{ color: theme.text }}>
           Projects
-        </h1>
+        </h2>
         <p
           className="projects-subheading"
           style={{ color: theme.secondaryText }}

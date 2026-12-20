@@ -6,8 +6,9 @@ class FeelingProud extends Component {
     // Change this to carousel
     return (
       <img
-        alt="Yash"
+        alt="Yash Phalle"
         src={img("profile-pic (1).png")}
+        fetchpriority="high"
       ></img>
     );
   }

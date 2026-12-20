@@ -196,12 +196,12 @@ class Projects extends Component {
             <Fade bottom duration={2000} distance="40px">
               <div className="publications-heading-div">
                 <div className="publications-heading-text-div">
-                  <h1
+                  <h2
                     className="publications-heading-text"
                     style={{ color: theme.text }}
                   >
                     {publicationsHeader.title}
-                  </h1>
+                  </h2>
                   <p
                     className="projects-header-detail-text subTitle"
                     style={{ color: theme.secondaryText }}

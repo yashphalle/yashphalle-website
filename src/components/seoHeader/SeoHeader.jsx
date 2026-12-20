@@ -1,7 +1,12 @@
 import React from "react";
 import { Helmet } from "react-helmet";
 import { useLocation } from "react-router-dom";
-import { metaFor, canonicalUrl } from "../../pageMeta.js";
+import {
+  metaFor,
+  canonicalUrl,
+  SITE_URL,
+  DEFAULT_DESCRIPTION,
+} from "../../pageMeta.js";
 import {
   greeting,
   seo,
@@ -17,6 +22,10 @@ function SeoHeader() {
   const location = useLocation();
   const meta = metaFor(location.pathname, projects?.data || []);
   const url = canonicalUrl(meta.path);
+  const slug = (meta.path.match(/^\/project\/([^/]+)$/) || [])[1];
+  const project = slug
+    ? (projects?.data || []).find((p) => p.slug === slug)
+    : null;
   let sameAs = [];
   socialMediaLinks
     .filter(
@@ -50,7 +59,9 @@ function SeoHeader() {
     "@context": "https://schema.org/",
     "@type": "Person",
     name: greeting.title,
-    url: seo?.og?.url,
+    url: `${SITE_URL}/`,
+    image: `${SITE_URL}/icons/preview.png`,
+    description: DEFAULT_DESCRIPTION,
     email: mail,
     sameAs: sameAs,
     ...(job && {
@@ -91,6 +102,28 @@ function SeoHeader() {
       <meta property="og:type" content={seo?.og?.type ?? "website"} />
       <meta property="og:url" content={url} />
       <script type="application/ld+json">{JSON.stringify(data)}</script>
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "WebSite",
+          name: "Yash Phalle",
+          url: `${SITE_URL}/`,
+        })}
+      </script>
+      {project ? (
+        <script type="application/ld+json">
+          {JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "CreativeWork",
+            name: project.title,
+            description: project.description,
+            url,
+            keywords: (project.tags || []).join(", "),
+            author: { "@type": "Person", name: greeting.title },
+            ...(project.githubLink && { sameAs: project.githubLink }),
+          })}
+        </script>
+      ) : null}
     </Helmet>
   );
 }
