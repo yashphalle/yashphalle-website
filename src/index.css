@@ -48,6 +48,8 @@ html,
 body {
   scroll-behavior: smooth;
   overflow-x: hidden;
+  /* clip keeps the page from being shifted sideways on phones */
+  overflow-x: clip;
 }
 body {
   margin: 0;
@@ -84,5 +86,15 @@ body {
     width: 95%;
     padding: 10px 5px;
     margin-top: 2rem;
+  }
+}
+
+/* On phones, show animated sections right away. The slide-in effects
+   pushed content off the left edge and left some sections blank. */
+@media (max-width: 768px) {
+  .react-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
   }
 }

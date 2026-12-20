@@ -21,6 +21,7 @@ class ExperienceSection extends Component {
                     <div className="experience-header">
                       <Image
                         src={exp.logo_path}
+                        alt={exp.company || ""}
                         roundedCircle
                         className="experience-logo"
                       />
