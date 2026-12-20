@@ -45,7 +45,6 @@ function SeoHeader() {
     name: greeting.title,
     url: seo?.og?.url,
     email: mail,
-    telephone: contactPageData.phoneSection?.subtitle,
     sameAs: sameAs,
     ...(job && {
       jobTitle: job.title,
@@ -67,7 +66,9 @@ function SeoHeader() {
   return (
     <Helmet>
       <title>{seo?.title ?? "Portfolio"}</title>
-      <meta name="description" content={seo?.description ?? ""} />
+      {seo?.description ? (
+        <meta name="description" content={seo.description} />
+      ) : null}
       <meta property="og:title" content={seo?.og?.title} />
       <meta property="og:type" content={seo?.og?.type} />
       <meta property="og:url" content={seo?.og?.url} />
