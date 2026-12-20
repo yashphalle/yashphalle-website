@@ -1,12 +1,22 @@
 import React from "react";
 import "./Greeting.css";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
-import { greeting } from "../../portfolio";
+import { Link } from "react-router-dom";
+import { greeting, projects, socialMediaLinks } from "../../portfolio";
 import { Fade } from "react-reveal";
 import FeelingProud from "./FeelingProud";
 
 export default function Greeting(props) {
   const theme = props.theme;
+  const email = (socialMediaLinks || []).find((m) =>
+    m.link.startsWith("mailto:")
+  );
+  const facts = [
+    { value: (projects?.data || []).length, label: "projects" },
+    { value: "3", label: "research labs" },
+    { value: "IEEE", label: "ICAD 2026 paper" },
+    { value: "3.93", label: "MS AI GPA" },
+  ];
   return (
     <Fade bottom duration={2000} distance="40px">
       <div className="greet-main" id="greeting">
@@ -56,7 +66,25 @@ export default function Greeting(props) {
                   </div>
                 ))}
               </div>
+              <div className="hero-actions">
+                <Link to="/projects" className="hero-btn hero-btn-primary">
+                  See my projects <span aria-hidden="true">→</span>
+                </Link>
+                {email ? (
+                  <a href={email.link} className="hero-btn hero-btn-secondary">
+                    Email me
+                  </a>
+                ) : null}
+              </div>
               <SocialMedia theme={theme} />
+              <ul className="hero-facts" aria-label="Highlights">
+                {facts.map((fact) => (
+                  <li key={fact.label} className="hero-fact">
+                    <span className="hero-fact-value">{fact.value}</span>
+                    <span className="hero-fact-label">{fact.label}</span>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

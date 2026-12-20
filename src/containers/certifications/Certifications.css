@@ -7,8 +7,9 @@
 
 .certs-body-div {
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   flex-wrap: wrap;
+  gap: 0 5%;
 }
 
 @media (max-width: 1380px) {
