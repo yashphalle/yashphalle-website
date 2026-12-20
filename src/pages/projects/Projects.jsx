@@ -1,4 +1,4 @@
-import React, { Component } from "react";
+import React, { Component, useState } from "react";
 import { Link } from "react-router-dom";
 import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
@@ -70,6 +70,86 @@ function ProjectCard({ project, theme }) {
   );
 }
 
+// Topics for the filter chips. A project shows under a topic when it has
+// any of the topic's tags.
+const TOPICS = [
+  {
+    name: "Autonomous Driving",
+    tags: [
+      "Autonomous Driving",
+      "Autonomous Vehicles",
+      "CARLA",
+      "Visual Odometry",
+      "LiDAR",
+    ],
+  },
+  {
+    name: "Robotics",
+    tags: ["ROS", "Robotics", "SLAM", "Path Planning", "UAV"],
+  },
+  {
+    name: "Computer Vision",
+    tags: ["Computer Vision", "OpenCV", "Video Analysis"],
+  },
+  { name: "Reinforcement Learning", tags: ["Reinforcement Learning"] },
+  {
+    name: "Language & Explainable AI",
+    tags: ["LLM", "NLP", "Explainable AI", "Human-Computer Interaction"],
+  },
+];
+
+const inTopic = (project, topic) =>
+  (project.tags || []).some((tag) => topic.tags.includes(tag));
+
+function ProjectGrid({ theme }) {
+  const [active, setActive] = useState(null);
+  const topics = TOPICS.map((topic) => ({
+    ...topic,
+    count: projects.data.filter((p) => inTopic(p, topic)).length,
+  })).filter((topic) => topic.count > 0);
+  const shown = active
+    ? projects.data.filter((p) => inTopic(p, active))
+    : projects.data;
+  const chip = (label, count, isOn, onClick) => (
+    <button
+      key={label}
+      type="button"
+      className={`project-filter-chip${isOn ? " is-active" : ""}`}
+      aria-pressed={isOn}
+      onClick={onClick}
+    >
+      {label}
+      <span className="project-filter-count">{count}</span>
+    </button>
+  );
+  return (
+    <>
+      <div
+        className="project-filters"
+        role="group"
+        aria-label="Filter projects by topic"
+      >
+        {chip("All", projects.data.length, !active, () => setActive(null))}
+        {topics.map((topic) =>
+          chip(topic.name, topic.count, active?.name === topic.name, () =>
+            setActive(active?.name === topic.name ? null : topic)
+          )
+        )}
+      </div>
+      <p className="project-filter-status" aria-live="polite">
+        {active
+          ? `${shown.length} ${shown.length === 1 ? "project" : "projects"} in ${active.name}`
+          : ""}
+      </p>
+      <div className="projects-cards-container">
+        {shown.map((project) => (
+          <ProjectCard key={project.slug} project={project} theme={theme} />
+        ))}
+      </div>
+    </>
+  );
+}
+
 class Projects extends Component {
   render() {
     const theme = this.props.theme;
@@ -101,11 +181,7 @@ class Projects extends Component {
             </div>
           </Fade>
         </div>
-        <div className="projects-cards-container">
-          {projects.data.map((project, index) => (
-            <ProjectCard key={index} project={project} theme={theme} />
-          ))}
-        </div>
+        <ProjectGrid theme={theme} />
         <Button
           text={"More Projects"}
           className="project-button"
