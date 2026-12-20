@@ -4,6 +4,7 @@ import { Fade } from "react-reveal";
 import { NavLink, Link } from "react-router-dom";
 import { greeting, settings } from "../../portfolio.js";
 import SeoHeader from "../seoHeader/SeoHeader";
+import { ThemeToggleContext } from "../../themeToggle";
 
 const onMouseEnter = (event, color) => {
   const el = event.target;
@@ -122,6 +123,27 @@ class Header extends Component {
                 </NavLink>
               </li>
               */}
+              <li className="theme-toggle-item">
+                <ThemeToggleContext.Consumer>
+                  {({ isDark, toggle }) => (
+                    <button
+                      type="button"
+                      className="theme-toggle"
+                      onClick={toggle}
+                      style={{ color: theme.text }}
+                      aria-label={
+                        isDark ? "Switch to light mode" : "Switch to dark mode"
+                      }
+                      title={isDark ? "Light mode" : "Dark mode"}
+                    >
+                      <i
+                        className={isDark ? "fas fa-sun" : "fas fa-moon"}
+                        aria-hidden="true"
+                      ></i>
+                    </button>
+                  )}
+                </ThemeToggleContext.Consumer>
+              </li>
             </ul>
           </header>
         </div>

@@ -195,4 +195,18 @@ export const materialTealTheme = {
   splashBg: "#05505E",
 };
 
+export const darkTheme = {
+  body: "#0B1220",
+  text: "#E6EDF7",
+  expTxtColor: "#E6EDF7",
+  highlight: "#1E3A5F",
+  dark: "#000000",
+  secondaryText: "#9AA7BD",
+  imageHighlight: "#4EA8DE",
+  compImgHighlight: "#1F2937",
+  jacketColor: "#1B3A6B",
+  headerColor: "#4EA8DE55",
+  splashBg: "#0B1220",
+};
+
 export const chosenTheme = blueTheme;
