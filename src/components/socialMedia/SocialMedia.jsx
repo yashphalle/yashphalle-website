@@ -28,7 +28,14 @@ export default function socialMedia(props) {
             rel="noopener noreferrer"
           >
             <IconWrapper {...media} {...props}>
-              <i className={`fab ${media.fontAwesomeIcon}`} aria-hidden="true"></i>
+              <i
+                className={
+                  media.link.startsWith("mailto:")
+                    ? "fas fa-envelope"
+                    : `fab ${media.fontAwesomeIcon}`
+                }
+                aria-hidden="true"
+              ></i>
             </IconWrapper>
             {/* <span></span> */}
           </a>

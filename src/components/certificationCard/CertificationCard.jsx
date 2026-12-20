@@ -19,7 +19,10 @@ class CertificationCard extends Component {
               <div className="content-overlay"></div>
               <div
                 className="cert-header"
-                style={{ backgroundColor: certificate.color_code }}
+                style={{
+                  backgroundColor: certificate.color_code,
+                  height: certificate.logo_path ? undefined : "6px",
+                }}
               >
                 {certificate.logo_path ? (
                   <img
@@ -40,12 +43,14 @@ class CertificationCard extends Component {
             <h2 className="cert-body-title" style={{ color: theme.text }}>
               {certificate.title}
             </h2>
-            <h3
-              className="cert-body-subtitle"
-              style={{ color: theme.secondaryText }}
-            >
-              {certificate.subtitle}
-            </h3>
+            {certificate.subtitle ? (
+              <h3
+                className="cert-body-subtitle"
+                style={{ color: theme.secondaryText }}
+              >
+                {certificate.subtitle}
+              </h3>
+            ) : null}
           </div>
         </div>
       </Fade>
