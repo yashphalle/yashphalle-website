@@ -1,5 +1,5 @@
 import React, { Component } from "react";
-import { Route, Switch, HashRouter } from "react-router-dom";
+import { Route, Switch, BrowserRouter } from "react-router-dom";
 import Home from "../pages/home/HomeComponent";
 import Splash from "../pages/splash/Splash";
 import Education from "../pages/education/EducationComponent";
@@ -17,7 +17,7 @@ export default class Main extends Component {
     if (settings.isSplash) {
       return (
         <div>
-          <HashRouter basename="/">
+          <BrowserRouter basename="/">
             <Switch>
               <Route
                 path="/"
@@ -74,13 +74,13 @@ export default class Main extends Component {
                 )}
               />
             </Switch>
-          </HashRouter>
+          </BrowserRouter>
         </div>
       );
     } else {
       return (
         <div>
-          <HashRouter basename="/">
+          <BrowserRouter basename="/">
             <Switch>
               <Route
                 path="/"
@@ -150,7 +150,7 @@ export default class Main extends Component {
                 )}
               />
             </Switch>
-          </HashRouter>
+          </BrowserRouter>
         </div>
       );
     }
