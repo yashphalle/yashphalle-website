@@ -30,6 +30,21 @@
   box-shadow: 5px 5px 5px #d9dbdf;
 }
 
+/* Stands in for a missing school logo so every card lines up */
+.card-img-initials {
+  aspect-ratio: 1 / 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+}
+
+.card-img-initials span {
+  font-family: "Google Sans Medium";
+  font-size: 40px;
+  letter-spacing: 2px;
+}
+
 .body-header {
   max-width: inherit;
   display: flex;

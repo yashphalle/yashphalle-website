@@ -133,3 +133,27 @@
     gap: 1rem;
   }
 }
+
+/* Slide markers: show short bars instead of list numbers */
+.experience-carousel .carousel-indicators {
+  list-style: none;
+  padding: 0;
+  margin-bottom: 0.75rem;
+}
+
+.experience-carousel .carousel-indicators li {
+  width: 24px;
+  height: 3px;
+  margin: 0 3px;
+  border-radius: 2px;
+  background-color: #fff;
+  opacity: 0.5;
+  cursor: pointer;
+  text-indent: -999px;
+  overflow: hidden;
+  box-shadow: 0 0 2px rgba(0, 0, 0, 0.4);
+}
+
+.experience-carousel .carousel-indicators li.active {
+  opacity: 1;
+}

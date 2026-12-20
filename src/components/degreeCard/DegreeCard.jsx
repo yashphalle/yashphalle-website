@@ -24,10 +24,17 @@ class DegreeCard extends Component {
             </div>
           </Flip>
         )}
+        {!degree.logo_path && (
+          <Flip left duration={2000}>
+            <div className="card-img card-img-initials" aria-hidden="true">
+              <span style={{ color: theme.text }}>
+                {initials(degree.alt_name || degree.title)}
+              </span>
+            </div>
+          </Flip>
+        )}
         <Fade right duration={2000} distance="40px">
-          <div
-            className="card-body"
-            style={{ width: degree.logo_path ? "90%" : "100%" }}
+          <div className="card-body" style={{ width: "90%" }}
           >
             <div
               className="body-header"
@@ -80,3 +87,16 @@ class DegreeCard extends Component {
 }
 
 export default DegreeCard;
+
+// Short name for a school without a logo: an acronym it already uses
+// (like "VIIT"), or else the first letters of its words.
+function initials(name = "") {
+  const words = name.split(/\s+/).filter(Boolean);
+  const acronym = words.find((w) => /^[A-Z]{2,}$/.test(w));
+  if (acronym) return acronym.slice(0, 5);
+  return words
+    .filter((w) => /^[A-Z]/.test(w))
+    .map((w) => w[0])
+    .join("")
+    .slice(0, 4);
+}
