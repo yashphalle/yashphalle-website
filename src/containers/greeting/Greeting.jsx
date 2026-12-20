@@ -2,7 +2,7 @@ import React from "react";
 import "./Greeting.css";
 import SocialMedia from "../../components/socialMedia/SocialMedia";
 import { Link } from "react-router-dom";
-import { greeting, projects, socialMediaLinks } from "../../portfolio";
+import { greeting, socialMediaLinks } from "../../portfolio";
 import { Fade } from "react-reveal";
 import FeelingProud from "./FeelingProud";
 
@@ -11,12 +11,6 @@ export default function Greeting(props) {
   const email = (socialMediaLinks || []).find((m) =>
     m.link.startsWith("mailto:")
   );
-  const facts = [
-    { value: (projects?.data || []).length, label: "projects" },
-    { value: "3", label: "research labs" },
-    { value: "IEEE", label: "ICAD 2026 paper" },
-    { value: "3.93", label: "MS AI GPA" },
-  ];
   return (
     <Fade bottom duration={2000} distance="40px">
       <div className="greet-main" id="greeting">
@@ -77,14 +71,6 @@ export default function Greeting(props) {
                 ) : null}
               </div>
               <SocialMedia theme={theme} />
-              <ul className="hero-facts" aria-label="Highlights">
-                {facts.map((fact) => (
-                  <li key={fact.label} className="hero-fact">
-                    <span className="hero-fact-value">{fact.value}</span>
-                    <span className="hero-fact-label">{fact.label}</span>
-                  </li>
-                ))}
-              </ul>
             </div>
           </div>
         </div>
