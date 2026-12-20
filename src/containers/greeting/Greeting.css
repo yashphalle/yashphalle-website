@@ -133,8 +133,7 @@
 
 /* Professional Gradient Text Theme for Greeting Component */
 .professional-subtitle {
-  font-family: "Inter", "Segoe UI", -apple-system, BlinkMacSystemFont,
-    sans-serif;
+  font-family: "Google Sans", sans-serif;
   margin-right: 40px;
   display: flex;
   flex-direction: column;
