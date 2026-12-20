@@ -45,7 +45,7 @@ function TimelineAccordionItem({ experience, isLast, theme }) {
             <div className="timeline-accordion-trigger-inner">
               <img
                 src={experience.logo_path}
-                alt=""
+                alt={experience.company || ""}
                 className="timeline-accordion-logo"
               />
               <div className="timeline-accordion-meta">

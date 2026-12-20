@@ -22,11 +22,13 @@ export default function socialMedia(props) {
             key={media.name || media.link}
             href={media.link}
             className={`icon-button`}
+            aria-label={media.name}
+            title={media.name}
             target="_blank"
             rel="noopener noreferrer"
           >
             <IconWrapper {...media} {...props}>
-              <i className={`fab ${media.fontAwesomeIcon}`}></i>
+              <i className={`fab ${media.fontAwesomeIcon}`} aria-hidden="true"></i>
             </IconWrapper>
             {/* <span></span> */}
           </a>
