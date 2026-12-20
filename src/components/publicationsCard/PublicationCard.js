@@ -4,8 +4,9 @@ import { Fade } from "react-reveal";
 
 export default function PublicationCard({ pub, theme }) {
   function openPubinNewTab(url) {
+    if (!url) return;
     var win = window.open(url, "_blank");
-    win.focus();
+    if (win) win.focus();
   }
 
   return (
@@ -23,14 +24,16 @@ export default function PublicationCard({ pub, theme }) {
           <p className="publication-description" style={{ color: theme.text }}>
             {pub.description}
           </p>
-          <div className="publication-details">
-            <p
-              className="publication-creation-date subTitle"
-              style={{ color: theme.secondaryText }}
-            >
-              Published on {pub.createdAt.split("T")[0]}
-            </p>
-          </div>
+          {pub.createdAt ? (
+            <div className="publication-details">
+              <p
+                className="publication-creation-date subTitle"
+                style={{ color: theme.secondaryText }}
+              >
+                Published on {pub.createdAt.split("T")[0]}
+              </p>
+            </div>
+          ) : null}
           {/* <div className="repo-stats">
           <div className="repo-left-stat">
             <span>

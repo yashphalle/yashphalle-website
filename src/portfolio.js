@@ -5,11 +5,11 @@ const settings = {
 //SEO Related settings
 const seo = {
   title: "Yash's Portfolio",
-  description: "--------",
+  description: "",
   og: {
     title: "Yash Phalle Portfolio",
     type: "website",
-    url: "http://yashphalle.com/",
+    url: "https://yashphalle.com/",
   },
 };
 
@@ -19,7 +19,7 @@ const greeting = {
   logo_name: "Yash Phalle",
   nickname: "",
   subTitle:
-    "🎓 MS AI Student at Northeastern University | 🤖 AI+Robotics Researcher | 🚗 Ex-Machine Vision Intern at Tesla | 🔬 Research Assistant at Dependable Autonomy Lab | 🌟 Ex-Research Intern at IISc Bangalore",
+    "🚗 ML Engineer @ Tesla | 🤖 AI + Robotics | 🎓 MS AI @ Northeastern | 🔬 Research: AIMES Lab, DAL & IISc Bangalore",
   resumeLink:
     "https://drive.google.com/file/d/1FL_wydnPF2SWCdw2goYAgZ1KKBx8TpcD/view?usp=sharing",
   githubProfile: "https://github.com/yashphalle",
@@ -34,7 +34,7 @@ const socialMediaLinks = [
   },
   {
     name: "LinkedIn",
-    link: "https://www.linkedin.com/in/yash-phalle-3b596b192/",
+    link: "https://www.linkedin.com/in/yashphalle-3b596b192/",
     fontAwesomeIcon: "fa-linkedin-in", // Reference https://fontawesome.com/icons/linkedin-in?style=brands
     backgroundColor: "#0077B5", // Reference https://simpleicons.org/?q=linkedin
   },
@@ -62,7 +62,7 @@ const skills = {
         {
           title: "🔍 Areas:",
           content:
-            "Computer Vision, Robotics, Reinforcement Learning, Edge Computing",
+            "Computer Vision, Machine Vision, Robotics, Reinforcement Learning, Edge Computing",
         },
         {
           title: "💻 Programming Languages:",
@@ -163,9 +163,9 @@ const projects = {
       description:
         "Modular AV stack built from the ground up in CARLA: perception, behavior planning, path planning, and control layers connected via a SceneState interface.",
       bulletPoints: [
-        "Building a modular AV stack from the ground up (ongoing): perception, behavior planning, path planning, and control layers connected via a SceneState interface.",
+        "Built a modular AV stack from the ground up: perception, behavior planning, path planning, and control layers connected via a SceneState interface.",
         "Validated across seeded simulation scenarios with zero collisions and zero red light violations.",
-        "Documenting the journey on Medium: https://medium.com/@yashphalle/building-an-autonomous-vehicle-block-by-block-d7128d564094",
+        "Documented the journey on Medium: https://medium.com/@yashphalle/building-an-autonomous-vehicle-block-by-block-d7128d564094",
       ],
       tags: [
         "Autonomous Driving",
@@ -236,7 +236,7 @@ const projects = {
       description:
         "Open-source ROS package providing natural language control interface connecting LLMs to robots. Optimized for low-latency onboard computation.",
       bulletPoints: [
-        "Developing an open-source ROS package in Python for providing natural language control interface connecting LLMs to existing robots without modifying existing robot codebases.",
+        "Developed an open-source ROS package in Python providing natural language control interface connecting LLMs to existing robots without modifying existing robot codebases.",
         "Implemented a hybrid system with automatic ROS topic discovery and Ollama/phi3 integration, converting natural language commands into structured JSON for robotic execution.",
         "Optimized LLM inference for low-latency onboard computation, enabling real-time processing of user commands on resource-constrained robotic platform.",
       ],
@@ -312,7 +312,7 @@ const degrees = {
       subtitle: "Master of Science in Artificial Intelligence | GPA: 3.93/4.00",
       logo_path: "neu-logo.png",
       alt_name: "Northeastern University",
-      duration: "Sep 2024 - Present",
+      duration: "Sep 2024 - Jun 2026",
       descriptions: [
         "📍 Boston, MA",
         "⚡ Key Coursework: Algorithms, Foundations of AI, Machine Learning, Reinforcement Learning, Robotics Sensing and Navigation",
@@ -346,6 +346,16 @@ const experience = {
 
       experiences: [
         {
+          title: "Machine Learning Engineer",
+          company: "Tesla",
+          company_url: "https://www.tesla.com/",
+          logo_path: require("./assests/images/tesla.png"),
+          duration: "Aug 2026 - Present",
+          location: "Fremont, California, United States",
+          description: [],
+          color: "#CC0000",
+        },
+        {
           title: "Research Assistant",
           company: "Dependable Autonomy Laboratory, Northeastern University",
           company_url: "https://www.northeastern.edu/",
@@ -365,25 +375,25 @@ const experience = {
             "Khoury College of Computer Sciences, Northeastern University",
           company_url: "https://www.khoury.northeastern.edu/",
           logo_path: require("./assests/images/neu-logo.png"),
-          duration: "Jan 2026 - Present",
+          duration: "Jan 2026 - Apr 2026",
           location: "Boston, MA",
           description: [
-            "Collaborating with Dr. Daniel Feinberg to support students and professionals in CS 5047 - Exploring AI Trends and Tools.",
-            "Leading and coordinating daily activities of the teaching assistant team, ensuring smooth course operations.",
-            "Hosting live office hours, providing real-time support and guidance to students on AI concepts and tools.",
+            "Collaborated with Dr. Daniel Feinberg to support students and professionals in CS 5047 - Exploring AI Trends and Tools.",
+            "Led and coordinated daily activities of the teaching assistant team, ensuring smooth course operations.",
+            "Hosted live office hours, providing real-time support and guidance to students on AI concepts and tools.",
           ],
           color: "#000000",
         },
         {
-          title: "Teaching Assistant- AI Lead",
+          title: "Graduate Research and Teaching Assistant",
           company:
-            "College of Arts, Media and Design (CAMD) at Northeastern University",
-          company_url:
-            "https://camd.northeastern.edu/research/initiatives/aims/",
+            "AIMES Lab, College of Arts, Media and Design (CAMD) at Northeastern University",
+          company_url: "https://aimeslab.org/",
           logo_path: require("./assests/images/camd.png"),
-          duration: "Dec 2024 - Jun 2025",
+          duration: "Dec 2024 - Jun 2026",
           location: "Boston, MA",
           description: [
+            "Contributed to the AI-Media Strategies Lab (AIMES Lab), working on AI initiatives in media and AI education.",
             "Course: JRNL 6460 - Artificial Intelligence in Media Industry (AI-MI), Instructor: Prof. John Wihbey.",
             "Created learning resources for prompt engineering, generative AI models, LLM integration, diffusion models, Custom GPT and fine-tuning demonstrating their applications in the media industry.",
             "Designed hands-on AI sandboxing activities to enhance student engagement and applied learning.",
@@ -489,7 +499,7 @@ const experience = {
           duration: "May 2022 - Nov 2023",
           location: "Pune, Maharashtra, India",
           description: [
-            "Given a session on 'Automation of Physics Experiments using Advanced Technologies' to Physics teachers from all over Maharashtra under the guidance of Dr.Rohini Panajkar.",
+            "Gave a session on 'Automation of Physics Experiments using Advanced Technologies' to Physics teachers from all over Maharashtra under the guidance of Dr.Rohini Panajkar.",
             "Conducted tech workshop 'Exploring the world of IoT' for students in domains of IoT, Robotics, AI, and ML with the participation of over 200 students.",
           ],
           color: "#000000",
@@ -513,7 +523,16 @@ const publicationsHeader = {
 };
 
 const publications = {
-  data: [],
+  data: [
+    {
+      id: "blood-supply-chains",
+      name:
+        "Optimizing Blood Supply Chains: AI-Enabled Smart Blood Management Solutions",
+      description: "",
+      url: "",
+      createdAt: "",
+    },
+  ],
 };
 
 // Blogs Section
@@ -558,8 +577,8 @@ const contactPageData = {
   },
   addressSection: {
     title: "Location",
-    subtitle: "Boston, Massachusetts, USA",
-    location_map_link: "https://maps.google.com/?q=Boston,MA",
+    subtitle: "San Francisco Bay Area, California, USA",
+    location_map_link: "https://maps.google.com/?q=San+Francisco+Bay+Area",
   },
   phoneSection: {
     title: "Email",
@@ -615,6 +634,10 @@ const events = {
 const featuredNews = {
   items: [
     {
+      title: "Joined Tesla as a Machine Learning Engineer",
+      url: "https://www.linkedin.com/in/yashphalle-3b596b192/",
+    },
+    {
       title: "Summer Internship got Featured in Northeastern Global News",
       url:
         "https://news.northeastern.edu/2025/11/18/autonomous-forklift-warehousing/",
@@ -632,7 +655,40 @@ const featuredNews = {
 };
 
 const certifications = {
-  certifications: [],
+  certifications: [
+    {
+      title: "Supervised Machine Learning: Regression and Classification",
+      subtitle: "",
+      logo_path: "",
+      alt_name: "Supervised Machine Learning",
+      color_code: "#2E4A7D",
+      certificate_link: "",
+    },
+    {
+      title: "ROS for Beginners: Basics, Motion, and OpenCV",
+      subtitle: "",
+      logo_path: "",
+      alt_name: "ROS for Beginners",
+      color_code: "#22314E",
+      certificate_link: "",
+    },
+    {
+      title: "Arduino Programming",
+      subtitle: "",
+      logo_path: "",
+      alt_name: "Arduino Programming",
+      color_code: "#00878F",
+      certificate_link: "",
+    },
+    {
+      title: "Hackathon Participation",
+      subtitle: "",
+      logo_path: "",
+      alt_name: "Hackathon Participation",
+      color_code: "#5B2C83",
+      certificate_link: "",
+    },
+  ],
 };
 
 // Contact Info (for contact container)

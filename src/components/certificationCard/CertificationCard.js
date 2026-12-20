@@ -11,7 +11,7 @@ class CertificationCard extends Component {
         <div className="cert-card">
           <div className="content">
             <a
-              href={certificate.certificate_link}
+              href={certificate.certificate_link || undefined}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -20,11 +20,13 @@ class CertificationCard extends Component {
                 className="cert-header"
                 style={{ backgroundColor: certificate.color_code }}
               >
-                <img
-                  className="logo_img"
-                  src={require(`../../assests/images/${certificate.logo_path}`)}
-                  alt={certificate.alt_name}
-                />
+                {certificate.logo_path ? (
+                  <img
+                    className="logo_img"
+                    src={require(`../../assests/images/${certificate.logo_path}`)}
+                    alt={certificate.alt_name}
+                  />
+                ) : null}
               </div>
               <div className="content-details fadeIn-top">
                 <h3 className="content-title" style={{ color: theme.body }}>
