@@ -3,6 +3,7 @@ import Header from "../../components/header/Header";
 import Footer from "../../components/footer/Footer";
 import TopButton from "../../components/topButton/TopButton";
 import "./GalleryComponent.css";
+import { img } from "../../assetImages";
 
 class Gallery extends Component {
   render() {
@@ -26,7 +27,7 @@ class Gallery extends Component {
             <div className="gallery-grid">
               <div className="gallery-item">
                 <img
-                  src={require("../../assests/images/events/iisc-win.jpg")}
+                  src={img("events/iisc-win.jpg")}
                   alt="IISc Research Experience"
                   className="gallery-image"
                 />
@@ -37,7 +38,7 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
-                  src={require("../../assests/images/eyantra.jpeg")}
+                  src={img("eyantra.jpeg")}
                   alt="Competition Achievement"
                   className="gallery-image"
                 />
@@ -48,7 +49,7 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
-                  src={require("../../assests/images/events/iot_win.jpeg")}
+                  src={img("events/iot_win.jpeg")}
                   alt="IoT / Competition"
                   className="gallery-image"
                 />
@@ -59,7 +60,7 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
-                  src={require("../../assests/images/events/summit2.jpeg")}
+                  src={img("events/summit2.jpeg")}
                   alt="Summit"
                   className="gallery-image"
                 />
@@ -70,7 +71,7 @@ class Gallery extends Component {
               </div>
               <div className="gallery-item">
                 <img
-                  src={require("../../assests/images/events/YC 2.jpg")}
+                  src={img("events/YC 2.jpg")}
                   alt="YC"
                   className="gallery-image"
                 />

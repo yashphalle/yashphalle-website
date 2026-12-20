@@ -1,4 +1,5 @@
 import React, { Component } from "react";
+import { img } from "../../assetImages";
 
 class FeelingProud extends Component {
   render() {
@@ -6,7 +7,7 @@ class FeelingProud extends Component {
     return (
       <img
         alt="Yash"
-        src={require("../../assests/images/profile-pic (1).png")}
+        src={img("profile-pic (1).png")}
       ></img>
     );
   }

@@ -1,5 +1,6 @@
 //this is for the carousel of images in the skills section
 import React, { Component } from "react";
+import { img } from "../../assetImages";
 
 export default class DataScienceImg extends Component {
   startCarousel(interval = 3000) {
@@ -14,12 +15,12 @@ export default class DataScienceImg extends Component {
     const { currentIndex } = this.state;
     // Define your images array here. Replace with actual image paths.
     this.carouselImages = [
-      require("../../assests/images/skills/DJI.jpg"),
-      require("../../assests/images/agri_drone.webp"),
-      require("../../assests/images/skills/Drone_small.jpg"),
-      require("../../assests/images/skills/building.webp"),
-      require("../../assests/images/skills/iisc_wall.jpg"),
-      require("../../assests/images/skills/rc_plane.jpg"),
+      img("skills/DJI.jpg"),
+      img("agri_drone.webp"),
+      img("skills/Drone_small.jpg"),
+      img("skills/building.webp"),
+      img("skills/iisc_wall.jpg"),
+      img("skills/rc_plane.jpg"),
     ];
 
     return (

@@ -1,6 +1,7 @@
 import React, { Component } from "react";
 import "./CertificationCard.css";
 import { Fade } from "react-reveal";
+import { img } from "../../assetImages";
 
 class CertificationCard extends Component {
   render() {
@@ -23,7 +24,7 @@ class CertificationCard extends Component {
                 {certificate.logo_path ? (
                   <img
                     className="logo_img"
-                    src={require(`../../assests/images/${certificate.logo_path}`)}
+                    src={img(certificate.logo_path)}
                     alt={certificate.alt_name}
                   />
                 ) : null}
