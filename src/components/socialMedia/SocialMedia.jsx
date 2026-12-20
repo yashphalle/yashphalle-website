@@ -23,7 +23,25 @@ const XLogo = () => (
 export default function socialMedia(props) {
   return (
     <div className="social-media-div">
-      {socialMediaLinks.map((media) => {
+      {socialMediaLinks.map((item) => {
+        // The live links come from the database and may still say Twitter,
+        // so any twitter.com or x.com link is shown as X.
+        const isX =
+          item.fontAwesomeIcon === "fa-x-twitter" ||
+          item.fontAwesomeIcon === "fa-twitter" ||
+          /^https?:\/\/(www\.)?(twitter|x)\.com\//.test(item.link || "");
+        const media = isX
+          ? {
+              ...item,
+              name: "X",
+              link: (item.link || "").replace(
+                /^https?:\/\/(www\.)?twitter\.com\//,
+                "https://x.com/"
+              ),
+              fontAwesomeIcon: "fa-x-twitter",
+              backgroundColor: "#000000",
+            }
+          : item;
         return (
           <a
             key={media.name || media.link}
