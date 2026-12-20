@@ -1,5 +1,7 @@
 import React from "react";
 import { Helmet } from "react-helmet";
+import { useLocation } from "react-router-dom";
+import { metaFor, canonicalUrl } from "../../pageMeta.js";
 import {
   greeting,
   seo,
@@ -7,9 +9,14 @@ import {
   experience,
   contactPageData,
   certifications,
+  degrees,
+  projects,
 } from "../../portfolio.js";
 
 function SeoHeader() {
+  const location = useLocation();
+  const meta = metaFor(location.pathname, projects?.data || []);
+  const url = canonicalUrl(meta.path);
   let sameAs = [];
   socialMediaLinks
     .filter(
@@ -62,16 +69,27 @@ function SeoHeader() {
       streetAddress: contactPageData.addressSection?.streetAddress,
     },
     hasCredential: credentials,
+    alumniOf: (degrees?.degrees || []).map((degree) => ({
+      "@type": "CollegeOrUniversity",
+      name: degree.title,
+    })),
+    knowsAbout: [
+      "Machine Learning",
+      "Computer Vision",
+      "Robotics",
+      "Reinforcement Learning",
+      "Autonomous Vehicles",
+    ],
   };
   return (
     <Helmet>
-      <title>{seo?.title ?? "Portfolio"}</title>
-      {seo?.description ? (
-        <meta name="description" content={seo.description} />
-      ) : null}
-      <meta property="og:title" content={seo?.og?.title} />
-      <meta property="og:type" content={seo?.og?.type} />
-      <meta property="og:url" content={seo?.og?.url} />
+      <title>{meta.title}</title>
+      <meta name="description" content={meta.description} />
+      <link rel="canonical" href={url} />
+      <meta property="og:title" content={meta.title} />
+      <meta property="og:description" content={meta.description} />
+      <meta property="og:type" content={seo?.og?.type ?? "website"} />
+      <meta property="og:url" content={url} />
       <script type="application/ld+json">{JSON.stringify(data)}</script>
     </Helmet>
   );
