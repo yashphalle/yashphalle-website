@@ -15,7 +15,7 @@ Images bundled with the site are written as `"asset:images/<file>"`, for example
 - `src/portfolio.js` holds every section of the site. It is also the fallback: if Supabase is slow (over 3 s), paused or down, the site shows this copy.
 - `src/contentLoader.js` fetches all rows of `site_content` before the app renders and copies them over the matching sections of `portfolio.js`. Components import from `portfolio.js` as before.
 - The Supabase table is read-only for visitors (row level security allows `select` only). Edits are made from the Supabase dashboard.
-- `.github/workflows/supabase-keepalive.yml` queries the database twice a week so the free project is never paused for inactivity.
+- `.github/workflows/supabase-keepalive.yml` reads the database three times a day so the free project is not paused for low use.
 
 Keep `portfolio.js` roughly in sync with the database when you make big changes, so the fallback stays current.
 
