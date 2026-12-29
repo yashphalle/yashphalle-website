@@ -1,12 +1,12 @@
 name: Keep Supabase awake
 
-# Supabase pauses free projects after about a week without database activity.
-# This reads the site content twice a week so the database never pauses,
-# even when the site gets no visitors.
+# Supabase pauses free projects that get too few database reads in a week.
+# Its guidance is a few reads each day, so this reads the site content three
+# times a day, even when the site gets no visitors.
 
 on:
   schedule:
-    - cron: "17 14 * * 1,4" # Mondays and Thursdays, 14:17 UTC
+    - cron: "17 2,10,18 * * *" # Every day at 02:17, 10:17 and 18:17 UTC
   workflow_dispatch:
 
 permissions:
@@ -23,7 +23,7 @@ jobs:
           SUPABASE_KEY: sb_publishable__EB8bGSRS74U4cJZJ_WBRg_j8MGN4gj
         run: |
           code=$(curl -s -o /dev/null -w "%{http_code}" \
-            "$SUPABASE_URL/rest/v1/site_content?select=section&limit=1" \
+            "$SUPABASE_URL/rest/v1/site_content?select=section,data" \
             -H "apikey: $SUPABASE_KEY")
           echo "Supabase responded with HTTP $code"
           test "$code" = "200"
